@@ -1,0 +1,159 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #FBFBFB 0%, #E8F9FF 100%);
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  color: #5B7CFA;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 1px solid rgba(196, 217, 255, 0.4);
+  box-shadow: 0 6px 16px rgba(47, 47, 47, 0.05);
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 800;
+  color: #2F2F2F;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero-title span {
+  display: block;
+  margin-top: 0.25rem;
+  color: #5B7CFA;
+}
+
+.hero-text {
+  color: #5f6470;
+  font-size: 1.06rem;
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+.hero-btn {
+  background: linear-gradient(135deg, #5B7CFA, #4568F0);
+  color: #FFFFFF;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: none;
+  box-shadow: 0 10px 24px rgba(91, 124, 250, 0.2);
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  color: white;
+  transform: translateY(-2px);
+}
+
+.hero-outline {
+  border: 2px solid #C5BAFF;
+  color: #5B7CFA;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: transparent;
+  transition: 0.3s;
+}
+
+.hero-outline:hover {
+  background: #C5BAFF;
+  color: #2F2F2F;
+  border-color: #C5BAFF;
+}
+
+.hero-image-container {
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #FBFBFB 0%, #E8F9FF 100%);
+
+  border: 3px solid rgba(91, 124, 250, 0.12);
+
+  box-shadow:
+    0 0 0 1px rgba(91, 124, 250, 0.08),
+    0 25px 50px rgba(47, 47, 47, 0.08);
+
+  /* Removed padding to eliminate white square */
+  padding: 0;
+
+  transition: transform 0.3s ease;
+}
+
+.hero-image-container:hover {
+  transform: scale(1.02);
+}
+
+/* React Lottie container */
+.hero-image-container > * {
+  width: 100% !important;
+  height: 100% !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  border-radius: 50%;
+
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* SVG inside Lottie */
+.hero-image-container svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  background: transparent !important;
+}
+
+/* Canvas inside Lottie */
+.hero-image-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  background: transparent !important;
+}
+
+/* dotLottie player */
+.hero-image-container dotlottie-player,
+.hero-image-container lottie-player {
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+@media (min-width: 992px) {
+  .hero-image-container {
+    transform: translateX(6%);
+  }
+
+  .hero-image-container:hover {
+    transform: translateX(6%) scale(1.02);
+  }
+}

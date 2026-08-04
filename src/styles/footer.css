@@ -1,0 +1,89 @@
+/* ==========================
+   TailVerse Footer
+========================== */
+
+.footer {
+  background: linear-gradient(135deg, #5B7CFA 0%, #C5BAFF 100%);
+  color: #FBFBFB;
+  padding: 60px 0 24px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.footer-logo {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+.footer-text {
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.8;
+}
+
+.footer h5 {
+  color: #E8F9FF;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.95);
+  transition: 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #E8F9FF;
+  padding-left: 5px;
+}
+
+.footer-contact {
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.2s ease;
+}
+
+.social-icons a:hover {
+  background: #E8F9FF;
+  color: #5B7CFA;
+}
+
+.footer hr {
+  border-color: rgba(255, 255, 255, 0.25);
+  margin: 35px 0 20px;
+}
+
+.copyright {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+}

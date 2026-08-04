@@ -1,0 +1,43 @@
+:root {
+  color-scheme: light;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  --leaf: #C4D9FF;
+  --sage: #C5BAFF;
+  --cream: #E8F9FF;
+  --peach: #FBFBFB;
+  --ink: #2F2F2F;
+  --muted: #5f6470;
+  --surface: rgba(255, 255, 255, 0.78);
+  --border: rgba(47, 47, 47, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--cream) 0%, var(--peach) 100%);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+}
