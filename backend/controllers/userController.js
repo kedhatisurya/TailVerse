@@ -1,0 +1,132 @@
+import User from "../models/userModel.js";
+import bcrypt from "bcrypt";
+
+// ======================
+// SIGNUP
+// ======================
+
+export const userAuth = async (req, res) => {
+  try {
+    const { name, phone, email, password } = req.body;
+
+    const existingUser = await User.findOne({ email });
+
+    if (existingUser) {
+      return res.status(400).json({
+        success: false,
+        message: "User already exists",
+      });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const user = new User({
+      name,
+      phone,
+      email,
+      password: hashedPassword,
+    });
+
+    await user.save();
+
+    res.status(201).json({
+      success: true,
+      message: "User registered successfully",
+    });
+
+  } catch (err) {
+    console.error(err);
+
+    res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
+// ======================
+// LOGIN
+// ======================
+export const loginUser = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    const user = await User.findOne({ email });
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid Password",
+      });
+    }
+
+    req.session.user = {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+    };
+
+    req.session.save((err) => {
+      if (err) {
+        console.error(err);
+        return res.status(500).json({
+          success: false,
+          message: "Session Error",
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: "Login Successful",
+        user: req.session.user,
+      });
+    });
+
+  } catch (err) {
+    console.error(err);
+
+    return res.status(500).json({
+      success: false,
+      message: "Server Error",
+    });
+  }
+};
+
+export const checkAuth = (req, res) => {
+  if (req.session.user) {
+    return res.json({
+      success: true,
+      user: req.session.user,
+    });
+  }
+
+  res.status(401).json({
+    success: false,
+    message: "Not authenticated",
+  });
+};
+export const logoutUser = (req, res) => {
+  req.session.destroy((err) => {
+    if (err) {
+      return res.status(500).json({
+        success: false,
+      });
+    }
+
+    res.clearCookie("connect.sid");
+
+    res.json({
+      success: true,
+      message: "Logged out",
+    });
+  });
+};

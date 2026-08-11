@@ -1,17 +1,12 @@
 import './App.css';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Footer from './components/Footer';
-import Features from './components/features';
+import { Outlet } from 'react-router-dom';
+
 function App() {
   return (
     <div className="app-shell">
       <Navbar />
-      <main className="app-main">
-        <Hero />
-      </main>
-      <Features />
-      <Footer />
+      <Outlet />
     </div>
   );
 }

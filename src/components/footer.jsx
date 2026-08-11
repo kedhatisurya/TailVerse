@@ -1,24 +1,41 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import "../styles/footer.css";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+};
+
+const staggerContainer = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.1 },
+  },
+};
 
 function Footer() {
   return (
     <footer className="footer mt-5">
       <div className="container">
-
-        <div className="row gy-4">
-
+        <motion.div
+          className="row gy-4"
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
+        >
           {/* Brand */}
-          <div className="col-lg-4">
+          <motion.div className="col-lg-4" variants={fadeUp}>
             <h3 className="footer-logo">🐾 TailVerse</h3>
             <p className="footer-text">
               Your trusted companion for pet adoption, healthcare,
               shopping, and AI-powered pet assistance.
             </p>
-          </div>
+          </motion.div>
 
           {/* Quick Links */}
-          <div className="col-lg-2 col-md-6">
+          <motion.div className="col-lg-2 col-md-6" variants={fadeUp}>
             <h5>Quick Links</h5>
 
             <ul className="footer-links">
@@ -27,10 +44,10 @@ function Footer() {
               <li><Link to="/services">Services</Link></li>
               <li><Link to="/store">Store</Link></li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Support */}
-          <div className="col-lg-3 col-md-6">
+          <motion.div className="col-lg-3 col-md-6" variants={fadeUp}>
             <h5>Support</h5>
 
             <ul className="footer-links">
@@ -39,36 +56,36 @@ function Footer() {
               <li><Link to="/privacy">Privacy Policy</Link></li>
               <li><Link to="/terms">Terms & Conditions</Link></li>
             </ul>
-          </div>
+          </motion.div>
 
           {/* Contact */}
-          <div className="col-lg-3">
+          <motion.div className="col-lg-3" variants={fadeUp}>
             <h5>Contact</h5>
 
-            <p className="footer-contact">
-              📧 support@tailverse.com
-            </p>
+            <p className="footer-contact">📧 support@tailverse.com</p>
 
-            <p className="footer-contact">
-              📞 +91 98765 43210
-            </p>
+            <p className="footer-contact">📞 +91 98765 43210</p>
 
             <div className="social-icons">
-              <a href="#">🌐</a>
-              <a href="#">📷</a>
-              <a href="#">💼</a>
-              <a href="#">🐦</a>
+              {["🌐", "📷", "💼", "🐦"].map((icon, i) => (
+                <motion.a
+                  href="#"
+                  key={i}
+                  whileHover={{ y: -4, scale: 1.15 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 16 }}
+                >
+                  {icon}
+                </motion.a>
+              ))}
             </div>
-          </div>
-
-        </div>
+          </motion.div>
+        </motion.div>
 
         <hr />
 
         <div className="copyright text-center">
           © {new Date().getFullYear()} TailVerse. All Rights Reserved.
         </div>
-
       </div>
     </footer>
   );
