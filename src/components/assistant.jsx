@@ -1,8 +1,9 @@
-
-import React, { useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import "../styles/assistant.css";
+import { AuthContext } from "../context/AuthContext";
+
 import ReactMarkdown from "react-markdown";
-// TailVerse color palette
+
 const SUGGESTED_QUESTIONS = [
   "What food is best for my dog?",
   "How often should I groom my pet?",
@@ -21,18 +22,28 @@ export default function AIAssistant() {
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const [inputValue, setInputValue] = useState("");
   const [isThinking, setIsThinking] = useState(false);
-  const [showSuggestions, setShowSuggestions] = useState(true);
 
   const messagesEndRef = useRef(null);
+  const inputRef = useRef(null);
+  const { login } = useContext(AuthContext);
 
-  // Automatically scroll to the latest message
+  if (!login) {
+    throw new Error(
+      "AuthContext is not available. Make sure you are using the AuthProvider."
+    );
+  }
+
+  // Once the user has sent at least one message, we're in "conversation"
+  // mode: slim top bar + scrolling transcript + input pinned to the bottom.
+  // Before that, everything is centered, the way Claude/ChatGPT open.
+  const hasStarted = messages.some((m) => m.sender === "user");
+
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: "smooth",
     });
   }, [messages, isThinking]);
 
-  // Send user's question to backend controller
   async function sendMessage(rawText) {
     const text = (rawText ?? inputValue).trim();
 
@@ -46,18 +57,15 @@ export default function AIAssistant() {
       text,
     };
 
-    // Show user message immediately
     setMessages((previousMessages) => [
       ...previousMessages,
       userMessage,
     ]);
 
     setInputValue("");
-    setShowSuggestions(false);
     setIsThinking(true);
 
     try {
-      // Every question goes through your backend controller
       const response = await fetch(
         "http://localhost:5172/api/ai/chat",
         {
@@ -105,10 +113,10 @@ export default function AIAssistant() {
       ]);
     } finally {
       setIsThinking(false);
+      inputRef.current?.focus();
     }
   }
 
-  // Handle Enter key
   function handleKeyDown(event) {
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
@@ -116,56 +124,97 @@ export default function AIAssistant() {
     }
   }
 
-  // Handle suggested question
   function handleSuggestionClick(question) {
     sendMessage(question);
   }
 
+  // The composer is shared between the centered "empty" state and the
+  // bottom-pinned "conversation" state, so its behavior stays identical.
+  const composer = (
+    <div className="ai-input-bar">
+      <input
+        ref={inputRef}
+        type="text"
+        value={inputValue}
+        onChange={(event) => setInputValue(event.target.value)}
+        onKeyDown={handleKeyDown}
+        placeholder="Ask anything about your pet..."
+        className="ai-input"
+        disabled={isThinking}
+      />
+
+      <button
+        type="button"
+        onClick={() => sendMessage()}
+        disabled={!inputValue.trim() || isThinking}
+        className="ai-send-button"
+        aria-label="Send message"
+      >
+        {isThinking ? (
+          <span className="ai-send-spinner" />
+        ) : (
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path
+              d="M4 12L20 4L13 20L11 13L4 12Z"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            />
+          </svg>
+        )}
+      </button>
+    </div>
+  );
+
   return (
     <div className="ai-page">
-
-      {/* Page Header */}
-      <section className="ai-hero">
-        <div className="ai-hero-icon">🐾</div>
-
-        <h1 className="ai-hero-title">
-          TailVerse AI Assistant
-        </h1>
-
-        <p className="ai-hero-subtitle">
-          Your smart companion for better pet care.
-        </p>
-      </section>
-
-      {/* Chat Container */}
-      <section className="ai-chat-section">
-        <div className="ai-chat-card">
-
-          {/* Chat Header */}
-          <div className="ai-chat-header">
-            <div className="ai-chat-header-left">
-
-              <div className="ai-avatar">
-                🐾
-              </div>
-
-              <div>
-                <h2 className="ai-chat-title">
-                  TailVerse AI
-                </h2>
-
-                <div className="ai-status">
-                  <span className="ai-status-dot"></span>
-                  <span>Online</span>
-                </div>
-              </div>
-
-            </div>
+      {/* Top bar only appears once the conversation has started */}
+      {hasStarted && (
+        <header className="ai-topbar">
+          <div className="ai-topbar-icon">🐾</div>
+          <div className="ai-topbar-text">
+            <span className="ai-topbar-title">TailVerse AI</span>
+            <span className="ai-topbar-status">
+              <span className="ai-status-dot"></span>
+              Online
+            </span>
           </div>
+        </header>
+      )}
 
-          {/* Messages */}
+      {!hasStarted ? (
+        /* ---------------- Empty / welcome state ---------------- */
+        <div className="ai-welcome">
+          <div className="ai-welcome-icon">🐾</div>
+
+          <h1 className="ai-welcome-title">
+            TailVerse AI Assistant
+          </h1>
+
+          <p className="ai-welcome-subtitle">
+            {INITIAL_MESSAGE.text}
+          </p>
+
+          <div className="ai-welcome-composer">{composer}</div>
+
+          <div className="ai-suggestions">
+            {SUGGESTED_QUESTIONS.map((question) => (
+              <button
+                key={question}
+                type="button"
+                className="ai-suggestion-chip"
+                onClick={() => handleSuggestionClick(question)}
+              >
+                {question}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        /* ---------------- Conversation state ---------------- */
+        <>
           <div className="ai-messages">
-
             {messages.map((message) => (
               <div
                 key={message.id}
@@ -182,20 +231,15 @@ export default function AIAssistant() {
                       : "assistant-message"
                   }`}
                 >
-                    <ReactMarkdown>
-                       {message.text}
-                    </ReactMarkdown>
-                  
+                  <ReactMarkdown>{message.text}</ReactMarkdown>
                 </div>
               </div>
             ))}
 
-            {/* Typing indicator */}
             {isThinking && (
               <div className="ai-message-row assistant-message-row">
                 <div className="ai-message assistant-message ai-thinking">
                   <span>TailVerse AI is thinking</span>
-
                   <div className="ai-dots">
                     <span></span>
                     <span></span>
@@ -205,72 +249,18 @@ export default function AIAssistant() {
               </div>
             )}
 
-            {/* Suggested questions */}
-            {showSuggestions && !isThinking && (
-              <div className="ai-suggestions">
-
-                <p className="ai-suggestions-title">
-                  Try asking
-                </p>
-
-                <div className="ai-suggestions-grid">
-                  {SUGGESTED_QUESTIONS.map((question) => (
-                    <button
-                      key={question}
-                      type="button"
-                      className="ai-suggestion-button"
-                      onClick={() =>
-                        handleSuggestionClick(question)
-                      }
-                    >
-                      {question}
-                    </button>
-                  ))}
-                </div>
-
-              </div>
-            )}
-
             <div ref={messagesEndRef}></div>
           </div>
 
-          {/* Message Input */}
-          <div className="ai-input-container">
-
-            <input
-              type="text"
-              value={inputValue}
-              onChange={(event) =>
-                setInputValue(event.target.value)
-              }
-              onKeyDown={handleKeyDown}
-              placeholder="Ask anything about your pet..."
-              className="ai-input"
-              disabled={isThinking}
-            />
-
-            <button
-              type="button"
-              onClick={() => sendMessage()}
-              disabled={!inputValue.trim() || isThinking}
-              className="ai-send-button"
-            >
-              {isThinking ? "..." : "Send"}
-            </button>
-
+          <div className="ai-composer-dock">
+            {composer}
+            <p className="ai-disclaimer">
+              TailVerse AI provides general pet-care information and is
+              not a substitute for professional veterinary advice.
+            </p>
           </div>
-
-        </div>
-      </section>
-
-      {/* Disclaimer */}
-      <footer className="ai-disclaimer">
-        TailVerse AI provides general pet-care information and is
-        not a substitute for professional veterinary advice.
-      </footer>
-
+        </>
+      )}
     </div>
   );
 }
-
-

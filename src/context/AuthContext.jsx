@@ -4,47 +4,69 @@ import axios from "axios";
 export const AuthContext = createContext({
   isLoggedIn: false,
   login: () => {},
-  logout: () => {},
+  logout: async () => {},
   setIsLoggedIn: () => {},
 });
 
 export function AuthProvider({ children }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const res = await axios.get("http://localhost:5172/api/users/check-auth", {
-          withCredentials: true,
-        });
+        const res = await axios.get(
+          "http://localhost:5172/api/users/check-auth",
+          {
+            withCredentials: true,
+          }
+        );
 
         setIsLoggedIn(res.data.success === true);
       } catch (err) {
+        console.log("Auth check:", err.response?.status);
         setIsLoggedIn(false);
+      } finally {
+        setLoading(false);
       }
     };
 
     checkAuth();
   }, []);
 
-  const logout = async () => {
-    await axios.post(
-      "http://localhost:5172/api/users/logout",
-      {},
-      {
-        withCredentials: true,
-      }
-    );
-
-    setIsLoggedIn(false);
-  };
-
   const login = () => {
     setIsLoggedIn(true);
   };
 
+  const logout = async () => {
+    try {
+      await axios.post(
+        "http://localhost:5172/api/users/logout",
+        {},
+        {
+          withCredentials: true,
+        }
+      );
+
+      setIsLoggedIn(false);
+    } catch (err) {
+      console.error("Logout failed:", err);
+    }
+  };
+
+  if (loading) {
+    return null;
+  }
+
   return (
-    <AuthContext.Provider value={{ isLoggedIn, login, logout, setIsLoggedIn }}>
+    <AuthContext.Provider
+      value={{
+        isLoggedIn,
+        login,
+        logout,
+        setIsLoggedIn,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

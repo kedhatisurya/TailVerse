@@ -1,0 +1,754 @@
+/* ==========================================================================
+   TailVerse — Pet Profile page styles
+   Palette: bg #FBFBFB · nav #FFFFFF · primary #5B7CFA · primaryHover #4568F0
+            card #E8F9FF · secondary #C4D9FF · accent #C5BAFF · text #2F2F2F
+
+   Variables live on :root (not just .tv-page) because the loading spinner
+   and the top-level error banner render before/outside the .tv-page
+   wrapper — putting them on .tv-page only would leave those two states
+   with no color values to inherit.
+   ========================================================================== */
+
+:root {
+  --bg: #FBFBFB;
+  --nav: #FFFFFF;
+  --primary: #5B7CFA;
+  --primary-hover: #4568F0;
+  --card: #E8F9FF;
+  --card-border: #D7F0F9;
+  --secondary: #C4D9FF;
+  --secondary-border: #B7CFFB;
+  --accent: #C5BAFF;
+  --accent-border: #B8ABFF;
+  --text: #2F2F2F;
+  --muted: #6B7280;
+  --faint: #9AA5B1;
+  --line: #EEF1F6;
+}
+
+.tv-page {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tv-page * {
+  box-sizing: border-box;
+}
+
+.tv-main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .tv-main {
+    padding: 36px 24px 56px;
+  }
+}
+
+/* ---------------------------------- Buttons ---------------------------------- */
+
+.tv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.tv-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tv-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.tv-btn-primary {
+  background-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.tv-btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.tv-btn-outline {
+  background-color: #fff;
+  color: var(--text);
+  border: 1px solid var(--secondary);
+  padding: 9px 19px;
+}
+
+.tv-btn-outline:hover:not(:disabled) {
+  background-color: var(--bg);
+}
+
+.tv-btn-add {
+  background-color: var(--primary);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.tv-btn-add:hover {
+  background-color: var(--primary-hover);
+}
+
+/* ---------------------------------- Loading ---------------------------------- */
+
+.tv-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60vh;
+  padding: 80px 16px;
+  color: var(--muted);
+  font-size: 14px;
+  background-color: var(--bg);
+}
+
+.tv-spin {
+  width: 20px;
+  height: 20px;
+  color: var(--primary);
+  animation: tv-spin-anim 0.8s linear infinite;
+}
+
+@keyframes tv-spin-anim {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------------------------- Error banner ---------------------------------- */
+
+.tv-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--accent);
+  color: var(--text);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  max-width: 880px;
+  margin: 16px auto;
+}
+
+.tv-error-banner svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ---------------------------------- Hero (used by both DogForm and profile view) --- */
+
+.tv-profile-hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 40px 20px 44px;
+}
+
+.tv-hero-decor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tv-hero-paw {
+  position: absolute;
+  color: var(--primary);
+  opacity: 0.06;
+}
+
+.tv-hero-paw.one {
+  top: -20px;
+  right: -20px;
+  width: 160px;
+  height: 160px;
+  transform: rotate(12deg);
+}
+
+.tv-hero-paw.two {
+  bottom: -16px;
+  left: 8%;
+  width: 110px;
+  height: 110px;
+  opacity: 0.045;
+  color: var(--accent);
+  transform: rotate(-14deg);
+}
+
+.tv-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.tv-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tv-hero-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tv-hero-title {
+  margin: 4px 0 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.tv-hero-subtitle {
+  margin: 0;
+  max-width: 440px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.tv-profile-photo-wrap {
+  margin: 4px 0;
+}
+
+.tv-profile-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 999px;
+  overflow: hidden;
+  object-fit: cover;
+  display: block;
+  border: 4px solid var(--card);
+  box-shadow: 0 4px 14px rgba(47, 47, 47, 0.08);
+}
+
+/* Fallback avatar (no photo yet) — combined with .tv-profile-photo on a <div> */
+.tv-profile-photo.tv-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--card);
+  color: var(--primary);
+}
+
+.tv-profile-photo.tv-photo-placeholder svg {
+  width: 36px;
+  height: 36px;
+}
+
+.tv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.tv-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tv-tag svg {
+  width: 12px;
+  height: 12px;
+}
+
+.tv-tag.gender {
+  background-color: var(--secondary);
+}
+
+.tv-tag.location {
+  background-color: var(--card);
+}
+
+/* ---------------------------------- Form card wrapper ---------------------------------- */
+
+.tv-form-card {
+  background-color: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 28px 20px;
+  box-shadow: 0 1px 3px rgba(47, 47, 47, 0.04);
+}
+
+@media (min-width: 640px) {
+  .tv-form-card {
+    padding: 32px 32px;
+  }
+}
+
+.tv-form-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tv-form-card-header-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background-color: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tv-form-card-header-icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary);
+}
+
+.tv-form-card-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tv-form-card-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------------------------------- Form structure ---------------------------------- */
+
+.tv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.tv-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.tv-form-section:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.tv-form-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tv-section-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.tv-form-section-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tv-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .tv-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tv-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tv-form-group-full {
+  grid-column: 1 / -1;
+}
+
+.tv-form-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tv-form-label-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Shared input / select / textarea skin */
+
+.tv-form-input,
+.tv-form-select,
+.tv-form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background-color: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tv-form-input:focus,
+.tv-form-select:focus,
+.tv-form-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(91, 124, 250, 0.15);
+}
+
+.tv-form-textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+/* Input wrap + animated focus underline */
+
+.tv-input-wrap {
+  position: relative;
+}
+
+.tv-input-focus-bar {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.tv-form-input:focus + .tv-input-focus-bar {
+  transform: scaleX(1);
+}
+
+/* Select wrap + custom arrow */
+
+.tv-select-wrap {
+  position: relative;
+}
+
+.tv-select-wrap .tv-form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.tv-select-wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+.tv-empty-note {
+  margin: 0;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ---------------------------------- Photo upload ---------------------------------- */
+
+.tv-photo-section .tv-form-section-header {
+  justify-content: flex-start;
+}
+
+.tv-photo-upload-area {
+  display: flex;
+  justify-content: center;
+}
+
+.tv-photo-input {
+  display: none;
+}
+
+.tv-photo-upload {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 320px;
+  height: 180px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px dashed var(--secondary);
+  background-color: var(--card);
+}
+
+.tv-photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tv-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  color: var(--primary);
+}
+
+.tv-photo-placeholder strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tv-photo-placeholder span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tv-photo-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.tv-photo-icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary);
+}
+
+.tv-photo-change {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--primary);
+  border: 1px solid var(--secondary-border);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tv-photo-change svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ---------------------------------- Dynamic record cards ---------------------------------- */
+
+.tv-record-card {
+  border: 1px solid var(--line);
+  background-color: var(--bg);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.tv-record-card + .tv-record-card {
+  margin-top: 12px;
+}
+
+.tv-record-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.tv-record-header strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tv-remove-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background-color: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tv-remove-btn:hover {
+  background-color: var(--secondary);
+  color: var(--text);
+}
+
+.tv-remove-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------------------------------- Form actions ---------------------------------- */
+
+.tv-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------------------------------- About card (profile view) ---------------------------------- */
+
+.tv-card {
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background-color: #fff;
+}
+
+.tv-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (min-width: 640px) {
+  .tv-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tv-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tv-info-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tv-info-icon svg {
+  width: 16px;
+  height: 16px;
+  color: var(--primary);
+}
+
+.tv-info-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tv-info-value {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}

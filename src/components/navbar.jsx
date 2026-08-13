@@ -1,7 +1,10 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useContext } from "react";
+import { FaUserCircle, FaCog, FaSignOutAlt } from "react-icons/fa";
 import "../styles/navbar.css";
 import { AuthContext } from "../context/AuthContext";
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+ import 'bootstrap/dist/css/bootstrap.min.css';
 
 function Navbar() {
   const navigate = useNavigate();
@@ -60,32 +63,63 @@ function Navbar() {
                 Store
               </Link>
             </li>
-
-            <li className="nav-item">
-              <Link className="nav-link" to="/assistant">
-                AI Assistant
-              </Link>
-            </li>
-
-            <li className="nav-item ms-lg-3">
-
-              {isLoggedIn ? (
-                <button
-                  className="nav-login"
-                  onClick={handleLogout}
-                >
-                  Logout
-                </button>
-              ) : (
-                <Link
-                  className="nav-login"
-                  to="/login"
-                >
-                  Login
+            { isLoggedIn && (
+              <li className="nav-item">
+                <Link className="nav-link" to="/assistant">
+                  AI Assistant
                 </Link>
-              )}
+              </li>
+            )}
 
-            </li>
+            {!isLoggedIn ? (
+              <li className="nav-auth-buttons">
+  <Link className="nav-auth-btn nav-login-btn" to="/login">
+    Login
+  </Link>
+
+  <Link className="nav-auth-btn nav-signup-btn" to="/login?mode=signup">
+    Sign Up
+  </Link>
+</li>
+            ) : (
+              <li className="nav-item ms-lg-3 dropdown">
+                <button
+                  className="profile-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  <FaUserCircle className="profile-icon" />
+                </button>
+
+                <ul className="dropdown-menu dropdown-menu-end profile-dropdown-menu">
+                  <li>
+                    <Link className="dropdown-item" to="/profile">
+                      <FaUserCircle className="dropdown-icon" /> Profile
+                    </Link>
+                  </li>
+
+                  <li>
+                    <Link className="dropdown-item" to="/settings">
+                      <FaCog className="dropdown-icon" /> Settings
+                    </Link>
+                  </li>
+
+                  <li>
+                    <hr className="dropdown-divider" />
+                  </li>
+
+                  <li>
+                    <button
+                      className="dropdown-item logout-item"
+                      onClick={handleLogout}
+                    >
+                      <FaSignOutAlt className="dropdown-icon" /> Logout
+                    </button>
+                  </li>
+                </ul>
+              </li>
+            )}
 
           </ul>
 

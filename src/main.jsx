@@ -10,6 +10,7 @@ import Login from "./components/login";
 import Services from "./components/services";
 import Assistant from "./components/assistant";
 import { AuthProvider } from "./context/AuthContext";
+import Profile from "./pages/profile";
 
 const router = createBrowserRouter([
   {
@@ -31,6 +32,10 @@ const router = createBrowserRouter([
       {
         path: "assistant",
         element: <Assistant />,
+      },
+      {
+        path: "profile",
+        element: <Profile />,
       }
     ],
   },

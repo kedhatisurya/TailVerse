@@ -74,6 +74,7 @@ export const loginUser = async (req, res) => {
       name: user.name,
       email: user.email,
     };
+   
 
     req.session.save((err) => {
       if (err) {
@@ -102,12 +103,14 @@ export const loginUser = async (req, res) => {
 };
 
 export const checkAuth = (req, res) => {
+  
   if (req.session.user) {
     return res.json({
       success: true,
       user: req.session.user,
     });
   }
+
 
   res.status(401).json({
     success: false,
