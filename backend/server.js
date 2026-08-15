@@ -1,23 +1,23 @@
 import dotenv from "dotenv";
-
-
 import express from "express";
-
+import path from "path";
+import { fileURLToPath } from "url";
 import cors from "cors";
 import mongoose from "mongoose";
 import { GoogleGenAI } from "@google/genai";
 import userRouter from "./routes/userRouter.js";
 import session from "express-session";
 import aiRoutes from "./routes/aiRouter.js";
+import petRouter from "./routes/petRouter.js";
+
 dotenv.config();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const app = express();
-console.log(
-  "Gemini API key loaded:",
-  process.env.GEMINI_API_KEY ? "YES" : "NO"
-);
 
-// CORS
+console.log("Gemini API key loaded:", process.env.GEMINI_API_KEY ? "YES" : "NO");
+
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -28,6 +28,7 @@ app.use(
 );
 
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(
   session({
     secret: process.env.SESSION_SECRET || "tailverse-secret",
@@ -42,19 +43,19 @@ app.use(
   })
 );
 
-// User routes
+app.use(express.static(path.join(__dirname, "public")));
+
 app.use("/api/users", userRouter);
 app.use("/api/ai", aiRoutes);
+app.use("/api/pets", petRouter);
 
-// MongoDB connection
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
     console.log("MongoDB connected successfully");
 
-    // Start server only after MongoDB connects
-    app.listen(5172, () => {
-      console.log("Server running on port 5172");
+    app.listen(process.env.PORT || 5172, () => {
+      console.log(`Server running on port ${process.env.PORT || 5172}`);
     });
   })
   .catch((error) => {
@@ -62,17 +63,14 @@ mongoose
     console.error(error);
   });
 
-// Gemini AI
 const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
-// Root route
 app.get("/", (req, res) => {
   res.send("Gemini server is running!");
 });
 
-// Gemini test route
 app.get("/test", async (req, res) => {
   try {
     const response = await ai.models.generateContent({
