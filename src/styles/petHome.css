@@ -1,0 +1,701 @@
+/* ========================================
+   TAILVERSE - PET HOME
+   ======================================== */
+
+.pet-home {
+  min-height: calc(100vh - 70px);
+  background: #fbfbfb;
+  padding: 45px 6%;
+  color: #2f2f2f;
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.pet-home-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 35px;
+}
+
+.pet-header-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.pet-header-label {
+  color: #5b7cfa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.pet-header-content h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  color: #2f2f2f;
+}
+
+.pet-header-content p {
+  margin: 9px 0 0;
+  color: #747474;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   ADD PET BUTTON
+   ======================================== */
+
+.add-pet-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border: none;
+  background: #5b7cfa;
+  color: #ffffff;
+
+  padding: 13px 21px;
+  border-radius: 11px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.add-pet-btn:hover {
+  background: #4568f0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(91, 124, 250, 0.25);
+}
+
+.add-icon {
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+
+/* ========================================
+   PET COUNT
+   ======================================== */
+
+.pets-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  background: #c4d9ff;
+
+  padding: 10px 17px;
+  border-radius: 12px;
+
+  margin-bottom: 25px;
+}
+
+.count-icon {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border-radius: 9px;
+
+  font-size: 18px;
+}
+
+.pets-count div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pets-count strong {
+  font-size: 14px;
+  color: #2f2f2f;
+}
+
+.pets-count span {
+  font-size: 11px;
+  color: #5e6680;
+}
+
+
+/* ========================================
+   PET GRID
+   ======================================== */
+
+.pets-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(300px, 1fr));
+
+  gap: 25px;
+
+  align-items: stretch;
+}
+
+
+/* ========================================
+   PET CARD
+   ======================================== */
+
+.pet-card {
+  background: #e8f9ff;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(196, 217, 255, 0.65);
+
+  box-shadow:
+    0 5px 20px rgba(47, 47, 47, 0.05);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.pet-card:hover {
+  transform: translateY(-6px);
+
+  box-shadow:
+    0 15px 35px rgba(47, 47, 47, 0.1);
+}
+
+
+/* ========================================
+   PET IMAGE
+   ======================================== */
+
+.pet-image-container {
+  position: relative;
+
+  width: 100%;
+  height: 245px;
+
+  background: #c4d9ff;
+
+  overflow: hidden;
+}
+
+.pet-image {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition: transform 0.4s ease;
+}
+
+.pet-card:hover .pet-image {
+  transform: scale(1.04);
+}
+
+
+/* Image Badge */
+
+.pet-photo-badge {
+  position: absolute;
+
+  right: 15px;
+  bottom: 15px;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.95);
+
+  border-radius: 50%;
+
+  font-size: 18px;
+
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ========================================
+   PET DETAILS
+   ======================================== */
+
+.pet-details {
+  padding: 22px;
+}
+
+.pet-name-section {
+  margin-bottom: 20px;
+}
+
+.pet-type {
+  display: inline-block;
+
+  color: #5b7cfa;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 1px;
+
+  margin-bottom: 3px;
+}
+
+.pet-name-section h2 {
+  margin: 0;
+
+  font-size: 25px;
+  font-weight: 750;
+
+  color: #2f2f2f;
+}
+
+
+/* ========================================
+   PET INFO
+   ======================================== */
+
+.pet-info {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 11px;
+
+  margin-bottom: 20px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 0;
+
+  padding: 10px;
+
+  background: rgba(255, 255, 255, 0.65);
+
+  border-radius: 10px;
+}
+
+.info-icon {
+  width: 32px;
+  height: 32px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+}
+
+.info-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+.info-content span {
+  color: #777d8c;
+
+  font-size: 10px;
+
+  margin-bottom: 2px;
+}
+
+.info-content strong {
+  color: #2f2f2f;
+
+  font-size: 12px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ========================================
+   VIEW PET BUTTON
+   ======================================== */
+
+.view-pet-btn {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border: none;
+
+  background: #5b7cfa;
+  color: #ffffff;
+
+  padding: 13px 16px;
+
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.view-pet-btn:hover {
+  background: #4568f0;
+}
+
+.arrow {
+  font-size: 19px;
+
+  transition: transform 0.2s ease;
+}
+
+.view-pet-btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+
+/* ========================================
+   ADD ANOTHER PET CARD
+   ======================================== */
+
+.add-pet-card {
+  min-height: 430px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border: 2px dashed #c4d9ff;
+
+  border-radius: 20px;
+
+  padding: 30px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.add-pet-card:hover {
+  background: #e8f9ff;
+
+  border-color: #5b7cfa;
+
+  transform: translateY(-4px);
+}
+
+.add-pet-card-icon {
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #c5baff;
+
+  color: #2f2f2f;
+
+  border-radius: 50%;
+
+  font-size: 32px;
+  font-weight: 300;
+
+  margin-bottom: 18px;
+}
+
+.add-pet-card h3 {
+  margin: 0 0 8px;
+
+  font-size: 18px;
+}
+
+.add-pet-card p {
+  max-width: 220px;
+
+  margin: 0;
+
+  color: #777;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+
+.empty-pets {
+  max-width: 580px;
+
+  margin: 60px auto;
+
+  padding: 55px 45px;
+
+  background: #ffffff;
+
+  border-radius: 24px;
+
+  text-align: center;
+
+  border: 1px solid #e8f9ff;
+
+  box-shadow:
+    0 10px 35px rgba(47, 47, 47, 0.06);
+}
+
+.empty-illustration {
+  position: relative;
+
+  width: 120px;
+  height: 110px;
+
+  margin: 0 auto 20px;
+}
+
+.empty-circle {
+  width: 100px;
+  height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: auto;
+
+  background: #e8f9ff;
+
+  border-radius: 50%;
+
+  font-size: 48px;
+}
+
+.floating-paw {
+  position: absolute;
+
+  color: #5b7cfa;
+
+  font-size: 18px;
+}
+
+.paw-one {
+  top: 5px;
+  right: 2px;
+}
+
+.paw-two {
+  bottom: 0;
+  left: 0;
+
+  font-size: 14px;
+}
+
+.empty-pets h2 {
+  margin: 0 0 10px;
+
+  font-size: 25px;
+  color: #2f2f2f;
+}
+
+.empty-pets p {
+  max-width: 420px;
+
+  margin: 0 auto 25px;
+
+  color: #777;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+.empty-add-btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  border: none;
+
+  background: #5b7cfa;
+
+  color: #ffffff;
+
+  padding: 13px 22px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.empty-add-btn:hover {
+  background: #4568f0;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px rgba(91, 124, 250, 0.25);
+}
+
+.empty-add-btn span {
+  font-size: 20px;
+}
+
+
+/* ========================================
+   LOADING
+   ======================================== */
+
+.pet-loading {
+  min-height: 60vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 15px;
+
+  color: #777;
+}
+
+.loading-spinner {
+  width: 35px;
+  height: 35px;
+
+  border: 3px solid #c4d9ff;
+
+  border-top-color: #5b7cfa;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 900px) {
+  .pet-home {
+    padding: 35px 30px;
+  }
+
+  .pets-grid {
+    grid-template-columns:
+      repeat(2, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+
+  .pet-home {
+    padding: 25px 18px;
+  }
+
+  .pet-home-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    gap: 20px;
+  }
+
+  .pet-header-content h1 {
+    font-size: 32px;
+  }
+
+  .add-pet-btn {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+  .pets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-info {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .empty-pets {
+    padding: 40px 25px;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .pet-info {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-image-container {
+    height: 220px;
+  }
+}

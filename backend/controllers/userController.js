@@ -1,10 +1,8 @@
 import User from "../models/userModel.js";
 import bcrypt from "bcrypt";
-
 // ======================
 // SIGNUP
 // ======================
-
 export const userAuth = async (req, res) => {
   try {
     const { name, phone, email, password } = req.body;
@@ -17,7 +15,6 @@ export const userAuth = async (req, res) => {
         message: "User already exists",
       });
     }
-
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = new User({
@@ -43,7 +40,6 @@ export const userAuth = async (req, res) => {
     });
   }
 };
-
 // ======================
 // LOGIN
 // ======================
@@ -68,14 +64,11 @@ export const loginUser = async (req, res) => {
         message: "Invalid Password",
       });
     }
-
     req.session.user = {
       id: user._id,
       name: user.name,
       email: user.email,
     };
-   
-
     req.session.save((err) => {
       if (err) {
         console.error(err);
@@ -84,7 +77,6 @@ export const loginUser = async (req, res) => {
           message: "Session Error",
         });
       }
-
       return res.status(200).json({
         success: true,
         message: "Login Successful",
@@ -103,17 +95,16 @@ export const loginUser = async (req, res) => {
 };
 
 export const checkAuth = (req, res) => {
-  
-  if (req.session.user) {
-    return res.json({
+  if (req.session && req.session.user) {
+    return res.status(200).json({
       success: true,
       user: req.session.user,
     });
   }
 
-
-  res.status(401).json({
+  return res.status(200).json({
     success: false,
+    authenticated: false,
     message: "Not authenticated",
   });
 };
@@ -125,7 +116,7 @@ export const logoutUser = (req, res) => {
       });
     }
 
-    res.clearCookie("connect.sid");
+    res.clearCookie("tailverse.sid", { path: "/" });
 
     res.json({
       success: true,

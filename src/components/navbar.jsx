@@ -1,15 +1,18 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useContext } from "react";
-import { FaUserCircle, FaCog, FaSignOutAlt } from "react-icons/fa";
+import { FaUserCircle, FaCog, FaSignOutAlt} from "react-icons/fa";
+import { CiShoppingCart } from "react-icons/ci";
 import "../styles/navbar.css";
 import { AuthContext } from "../context/AuthContext";
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
  import 'bootstrap/dist/css/bootstrap.min.css';
+ import {useSelector} from "react-redux";
 
 function Navbar() {
+  const counter=useSelector(state=>state.cart.cart)
   const navigate = useNavigate();
   const { isLoggedIn, logout } = useContext(AuthContext);
-
+  const cartCount=counter.length;
   const handleLogout = async () => {
     try {
       await logout();
@@ -68,6 +71,16 @@ function Navbar() {
                 <Link className="nav-link" to="/assistant">
                   AI Assistant
                 </Link>
+              </li>
+            )}
+             { isLoggedIn && (
+              <li className="nav-item">
+                <Link className="nav-link cart-link" to="/cart">
+                <CiShoppingCart size={36} />
+                 <span className="cart-badge">
+                   {cartCount}
+                 </span>
+                 </Link>
               </li>
             )}
 

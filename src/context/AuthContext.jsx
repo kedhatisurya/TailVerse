@@ -22,10 +22,13 @@ export function AuthProvider({ children }) {
           }
         );
 
-        setIsLoggedIn(res.data.success === true);
+        setIsLoggedIn(Boolean(res.data?.success));
       } catch (err) {
-        console.log("Auth check:", err.response?.status);
-        setIsLoggedIn(false);
+        if (err.response?.status === 401 || err.response?.status === 403) {
+          setIsLoggedIn(false);
+        } else {
+          setIsLoggedIn(false);
+        }
       } finally {
         setLoading(false);
       }

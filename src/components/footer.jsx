@@ -16,7 +16,7 @@ const staggerContainer = {
 
 function Footer() {
   return (
-    <footer className="footer mt-5">
+    <footer className="tailverse-footer mt-5">
       <div className="container">
         <motion.div
           className="row gy-4"
@@ -27,8 +27,8 @@ function Footer() {
         >
           {/* Brand */}
           <motion.div className="col-lg-4" variants={fadeUp}>
-            <h3 className="footer-logo">🐾 TailVerse</h3>
-            <p className="footer-text">
+            <h3 className="tailverse-footer-logo">🐾 TailVerse</h3>
+            <p className="tailverse-footer-text">
               Your trusted companion for pet adoption, healthcare,
               shopping, and AI-powered pet assistance.
             </p>
@@ -38,7 +38,7 @@ function Footer() {
           <motion.div className="col-lg-2 col-md-6" variants={fadeUp}>
             <h5>Quick Links</h5>
 
-            <ul className="footer-links">
+            <ul className="tailverse-footer-links">
               <li><Link to="/">Home</Link></li>
               <li><Link to="/adoption">Adoption</Link></li>
               <li><Link to="/services">Services</Link></li>
@@ -50,7 +50,7 @@ function Footer() {
           <motion.div className="col-lg-3 col-md-6" variants={fadeUp}>
             <h5>Support</h5>
 
-            <ul className="footer-links">
+            <ul className="tailverse-footer-links">
               <li><Link to="/about">About Us</Link></li>
               <li><Link to="/contact">Contact</Link></li>
               <li><Link to="/privacy">Privacy Policy</Link></li>
@@ -62,11 +62,11 @@ function Footer() {
           <motion.div className="col-lg-3" variants={fadeUp}>
             <h5>Contact</h5>
 
-            <p className="footer-contact">📧 support@tailverse.com</p>
+            <p className="tailverse-footer-contact">📧 support@tailverse.com</p>
 
-            <p className="footer-contact">📞 +91 98765 43210</p>
+            <p className="tailverse-footer-contact">📞 +91 98765 43210</p>
 
-            <div className="social-icons">
+            <div className="tailverse-social-icons">
               {["🌐", "📷", "💼", "🐦"].map((icon, i) => (
                 <motion.a
                   href="#"
@@ -83,7 +83,7 @@ function Footer() {
 
         <hr />
 
-        <div className="copyright text-center">
+        <div className="tailverse-footer-copyright text-center">
           © {new Date().getFullYear()} TailVerse. All Rights Reserved.
         </div>
       </div>
