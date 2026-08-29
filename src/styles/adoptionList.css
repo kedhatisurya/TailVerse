@@ -1,0 +1,135 @@
+.adoption-card {
+  width: 340px;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  margin: 20px;
+}
+
+.adoption-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+/* Image */
+
+.adoption-image-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.adoption-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.adoption-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #ffffff;
+  color: #2e8b57;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Content */
+
+.adoption-content {
+  padding: 20px;
+}
+
+.adoption-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.adoption-header h2 {
+  margin: 0;
+  font-size: 23px;
+  color: #2f2f2f;
+}
+
+.gender {
+  padding: 5px 10px;
+  border-radius: 15px;
+  background: #f1f3f5;
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.breed {
+  margin: 6px 0 18px;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Details */
+
+.pet-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-label {
+  font-size: 13px;
+  color: #888;
+}
+
+.detail-value {
+  font-size: 13px;
+  color: #333;
+  font-weight: 500;
+  text-align: right;
+  max-width: 180px;
+}
+
+/* Personality */
+
+.personality {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #666;
+  margin: 15px 0;
+}
+
+/* Button */
+
+.adopt-button {
+  width: 10%;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  background: #5b7cfa;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.adopt-button:hover {
+  background: #4568f0;
+}

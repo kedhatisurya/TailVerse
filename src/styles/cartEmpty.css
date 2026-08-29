@@ -1,0 +1,140 @@
+.cart-empty-container {
+    min-height: calc(100vh - 70px);
+    background-color: #FBFBFB;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+.cart-empty-card {
+    width: 100%;
+    max-width: 550px;
+
+    background-color: #E8F9FF;
+    border-radius: 24px;
+
+    padding: 50px 40px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(91, 124, 250, 0.12);
+
+    border: 1px solid rgba(196, 217, 255, 0.7);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cart-empty-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 15px 35px rgba(91, 124, 250, 0.18);
+}
+
+/* Cart Icon */
+
+.cart-icon-wrapper {
+    width: 100px;
+    height: 100px;
+
+    margin: 0 auto 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #C5BAFF;
+
+    border-radius: 50%;
+}
+
+.cart-empty-icon {
+    font-size: 42px;
+    color: #5B7CFA;
+}
+
+/* Heading */
+
+.cart-empty-card h2 {
+    color: #2F2F2F;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    margin-bottom: 15px;
+}
+
+/* Description */
+
+.cart-empty-card p {
+    color: #2F2F2F;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    max-width: 420px;
+    margin: 0 auto 30px;
+
+    opacity: 0.75;
+}
+
+/* Button */
+
+.shop-now-btn {
+    border: none;
+
+    background-color: #5B7CFA;
+    color: white;
+
+    padding: 13px 28px;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.25s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.shop-now-btn:hover {
+    background-color: #4568F0;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 7px 18px rgba(69, 104, 240, 0.3);
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+    .cart-empty-container {
+        padding: 25px 15px;
+    }
+
+    .cart-empty-card {
+        padding: 40px 25px;
+    }
+
+    .cart-empty-card h2 {
+        font-size: 25px;
+    }
+
+    .cart-empty-card p {
+        font-size: 15px;
+    }
+
+    .cart-icon-wrapper {
+        width: 85px;
+        height: 85px;
+    }
+
+    .cart-empty-icon {
+        font-size: 35px;
+    }
+}

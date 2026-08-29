@@ -1,25 +1,65 @@
-import {createSlice,configureStore} from "@reduxjs/toolkit";
-import {useState} from "react";
-const cartSlice=createSlice({
-    name:"cart",
-    initialState:{cart:[],search:""},
-    reducers:{
-      
-       add:(state,action)=>{
-        state.cart.push(action.payload);
-       },
-    remove: (state, action) => {
-    state.cart = state.cart.filter(item => item.id !== action.payload);
-    },
-    filter:(state,action)=>{
-        console.log("filter recived");
-        state.search=action.payload;
-    }
-    }
-})
+import { createSlice, configureStore } from "@reduxjs/toolkit";
 
-const redStore=configureStore({reducer:{
-cart:cartSlice.reducer,
-}});
+
+// ---------------- CART ----------------
+
+const cartSlice = createSlice({
+    name: "cart",
+
+    initialState: {
+        cart: []
+    },
+
+    reducers: {
+
+        add: (state, action) => {
+            state.cart.push(action.payload);
+        },
+
+        remove: (state, action) => {
+            state.cart = state.cart.filter(
+                item => item._id !== action.payload
+            );
+        }
+
+    }
+});
+
+
+// ---------------- PRODUCTS ----------------
+
+const productSlice = createSlice({
+    name: "storeProducts",
+
+    initialState: {
+        search: ""
+    },
+
+    reducers: {
+
+        setSearch: (state, action) => {
+            state.search = action.payload;
+        }
+
+    }
+});
+
+
+// ---------------- STORE ----------------
+
+const redStore = configureStore({
+    reducer: {
+
+        cart: cartSlice.reducer,
+
+        storeProducts: productSlice.reducer
+
+    }
+});
+
+
 export default redStore;
-export const cartActions=cartSlice.actions;
+
+export const cartActions = cartSlice.actions;
+
+export const productActions = productSlice.actions;

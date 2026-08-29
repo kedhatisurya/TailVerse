@@ -1,0 +1,405 @@
+/* ================================
+   Adoption Form Page
+================================ */
+
+.adoption-form-page {
+  min-height: 100vh;
+  background: #f7f9fc;
+  padding: 40px 20px 60px;
+  color: #252a34;
+}
+
+
+/* ================================
+   Selected Pet Card
+================================ */
+
+.selected-pet {
+  max-width: 1000px;
+  margin: 0 auto 30px;
+
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  background: #ffffff;
+  padding: 22px;
+
+  border-radius: 18px;
+  border: 1px solid #e5e9f2;
+
+  box-shadow: 0 8px 25px rgba(36, 59, 107, 0.08);
+}
+
+.selected-pet img {
+  width: 180px;
+  height: 180px;
+
+  object-fit: cover;
+  border-radius: 14px;
+
+  background: #eaf1ff;
+}
+
+.selected-pet h2 {
+  margin: 0 0 18px;
+
+  font-size: 25px;
+  font-weight: 700;
+
+  color: #243b6b;
+}
+
+.selected-pet p {
+  margin: 8px 0;
+
+  font-size: 15px;
+  color: #5f6878;
+}
+
+.selected-pet strong {
+  color: #252a34;
+}
+
+
+/* ================================
+   Form Container
+================================ */
+
+.adoption-form-page form {
+  max-width: 1000px;
+  margin: 0 auto;
+
+  background: #ffffff;
+
+  padding: 35px 40px;
+
+  border-radius: 18px;
+  border: 1px solid #e5e9f2;
+
+  box-shadow: 0 8px 30px rgba(36, 59, 107, 0.08);
+}
+
+.adoption-form-page form > h2 {
+  margin: 0 0 30px;
+
+  font-size: 28px;
+  color: #243b6b;
+
+  text-align: center;
+}
+
+
+/* ================================
+   Section Headings
+================================ */
+
+.adoption-form-page h3 {
+  margin: 30px 0 18px;
+
+  padding-bottom: 10px;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  color: #243b6b;
+
+  border-bottom: 1px solid #e8edf5;
+}
+
+.adoption-form-page h3:first-of-type {
+  margin-top: 0;
+}
+
+
+/* ================================
+   Inputs
+================================ */
+
+.adoption-form-page input,
+.adoption-form-page select,
+.adoption-form-page textarea {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 13px 15px;
+
+  margin-bottom: 15px;
+
+  border: 1px solid #dce2ec;
+  border-radius: 9px;
+
+  background: #fbfcfe;
+
+  font-size: 14px;
+  font-family: inherit;
+
+  color: #252a34;
+
+  outline: none;
+
+  transition: 0.2s ease;
+}
+
+.adoption-form-page input::placeholder,
+.adoption-form-page textarea::placeholder {
+  color: #9aa3b2;
+}
+
+.adoption-form-page input:focus,
+.adoption-form-page select:focus,
+.adoption-form-page textarea:focus {
+  border-color: #4f6ef7;
+
+  background: #ffffff;
+
+  box-shadow: 0 0 0 3px rgba(79, 110, 247, 0.1);
+}
+
+
+/* ================================
+   Select
+================================ */
+
+.adoption-form-page select {
+  cursor: pointer;
+  appearance: auto;
+}
+
+
+/* ================================
+   Textarea
+================================ */
+
+.adoption-form-page textarea {
+  min-height: 110px;
+
+  resize: vertical;
+
+  line-height: 1.5;
+}
+
+
+/* ================================
+   Two Column Layout
+================================ */
+
+/*
+   We can make inputs appear in two columns
+   without changing your JSX structure.
+*/
+
+.adoption-form-page form input,
+.adoption-form-page form select {
+  width: calc(50% - 8px);
+  margin-right: 12px;
+}
+
+/*
+   Make textarea full width
+*/
+
+.adoption-form-page form textarea {
+  width: 100%;
+}
+
+/*
+   Remove right margin from every second field
+*/
+
+.adoption-form-page form input:nth-of-type(even),
+.adoption-form-page form select:nth-of-type(even) {
+  margin-right: 0;
+}
+
+
+/* ================================
+   Agreement
+================================ */
+
+.agreement {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 10px;
+
+  margin-top: 25px;
+  margin-bottom: 25px;
+
+  padding: 15px;
+
+  background: #f5f8ff;
+
+  border-radius: 10px;
+
+  border: 1px solid #e0e7ff;
+}
+
+.agreement input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+
+  margin: 2px 0 0;
+
+  flex-shrink: 0;
+
+  accent-color: #4f6ef7;
+
+  cursor: pointer;
+}
+
+.agreement label {
+  font-size: 13px;
+  line-height: 1.5;
+
+  color: #5f6878;
+
+  cursor: pointer;
+}
+
+
+/* ================================
+   Submit Button
+================================ */
+
+.adoption-form-page button[type="submit"] {
+  display: block;
+
+  width: 100%;
+
+  padding: 14px 20px;
+
+  margin-top: 10px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #4f6ef7;
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.adoption-form-page button[type="submit"]:hover {
+  background: #3d5ce5;
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 15px rgba(79, 110, 247, 0.25);
+}
+
+.adoption-form-page button[type="submit"]:active {
+  transform: translateY(0);
+}
+
+
+/* ================================
+   Loading / Error
+================================ */
+
+.adoption-form-page > h3 {
+  max-width: 500px;
+
+  margin: 100px auto;
+
+  text-align: center;
+
+  border: none;
+
+  color: #243b6b;
+}
+
+
+/* ================================
+   Responsive
+================================ */
+
+@media (max-width: 768px) {
+
+  .adoption-form-page {
+    padding: 25px 15px 40px;
+  }
+
+  .selected-pet {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    padding: 18px;
+  }
+
+  .selected-pet img {
+    width: 100%;
+    height: 240px;
+  }
+
+  .selected-pet h2 {
+    font-size: 21px;
+  }
+
+  .adoption-form-page form {
+    padding: 25px 20px;
+  }
+
+  .adoption-form-page form input,
+  .adoption-form-page form select {
+    width: 100%;
+
+    margin-right: 0;
+  }
+
+  .adoption-form-page form textarea {
+    width: 100%;
+  }
+}
+
+
+/* ================================
+   Small Screens
+================================ */
+
+@media (max-width: 480px) {
+
+  .adoption-form-page {
+    padding: 15px 10px 30px;
+  }
+
+  .selected-pet {
+    border-radius: 14px;
+  }
+
+  .selected-pet img {
+    height: 210px;
+  }
+
+  .adoption-form-page form {
+    padding: 20px 15px;
+
+    border-radius: 14px;
+  }
+
+  .adoption-form-page form > h2 {
+    font-size: 23px;
+  }
+
+  .adoption-form-page h3 {
+    font-size: 17px;
+  }
+
+  .agreement {
+    padding: 12px;
+  }
+
+  .agreement label {
+    font-size: 12px;
+  }
+}

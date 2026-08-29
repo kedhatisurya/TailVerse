@@ -14,6 +14,10 @@ import Profile from "./pages/profile";
 import PetHome from "./pages/petHome";
 import Store from "./pages/store";
 import redStore from "./store/reduxStore";
+import Cart from "./pages/cart";
+import Adoption from "./pages/adoption";
+import ProductDetails from "./components/productDetails";
+import AdoptionForm from "./components/adoptionForm";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -47,6 +51,22 @@ const router = createBrowserRouter([
         path: "store",
         element: <Store />,
       },
+      {
+        path:'/cart',
+        element:<Cart/>
+      },
+      {
+        path:'/product/:id',
+        element:<ProductDetails/>
+      },
+      {
+        path:'/adoption',
+        element:<Adoption/>
+      },
+      {
+        path:'/adoptForm/:petId',
+        element:<AdoptionForm/>
+      }
     ],
   },
 ]);

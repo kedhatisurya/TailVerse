@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 import express from "express";
+import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import cors from "cors";
@@ -10,12 +11,15 @@ import userRouter from "./routes/userRouter.js";
 import session from "express-session";
 import aiRoutes from "./routes/aiRouter.js";
 import petRouter from "./routes/petRouter.js";
+import adoptionRouter from "./routes/adoptionRouter.js";
 import productRouter from "./routes/productRouter.js";
 dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const app = express();
+const uploadsDir = path.join(__dirname, "uploads");
+const publicUploadsDir = path.join(__dirname, "public", "uploads");
 
 console.log("Gemini API key loaded:", process.env.GEMINI_API_KEY ? "YES" : "NO");
 
@@ -60,11 +64,17 @@ mongoose
 
     app.use(express.static(path.join(__dirname, "public")));
 
+    if (fs.existsSync(uploadsDir)) {
+      app.use("/uploads", express.static(uploadsDir));
+    } else if (fs.existsSync(publicUploadsDir)) {
+      app.use("/uploads", express.static(publicUploadsDir));
+    }
+
     app.use("/api/users", userRouter);
     app.use("/api/ai", aiRoutes);
     app.use("/api/pets", petRouter);
-    app.use("/api/products",productRouter);
-    
+    app.use("/api/products", productRouter);
+    app.use("/api/adoption",adoptionRouter);
 
     app.listen(process.env.PORT || 5172, () => {
       console.log(`Server running on port ${process.env.PORT || 5172}`);
