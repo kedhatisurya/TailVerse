@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import "../styles/adoptionForm.css";
 
 function AdoptionForm() {
   const { petId } = useParams();
-
+   const navigate =useNavigate();
   const [pet, setPet] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -64,15 +65,44 @@ function AdoptionForm() {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    console.log("Pet ID:", petId);
-    console.log("Adoption Application:", formData);
+  if (!formData.agreeToTerms) {
+    alert("Please agree to the terms before submitting.");
+    return;
+  }
 
-    // Later:
-    // Send formData + petId to backend
-  };
+  try {
+    console.log("Submitting adoption application with credentials:", {
+      petId,
+      ...formData,
+    });
+
+    const response = await axios.post(
+      "http://localhost:5172/api/adoption/apply",
+      {
+        petId,
+        ...formData,
+      },
+      {
+        withCredentials: true,
+      }
+    );
+
+    
+    navigate('/adoptionSuccesful');
+   
+
+  } catch (error) {
+    console.error("Error submitting adoption application:", error);
+
+    alert(
+      error.response?.data?.message ||
+      "Failed to submit adoption application."
+    );
+  }
+};
 
   if (loading) {
     return <h3>Loading...</h3>;
@@ -363,7 +393,6 @@ function AdoptionForm() {
         <button type="submit">
           Submit Adoption Request
         </button>
-
       </form>
     </div>
   );

@@ -18,6 +18,7 @@ import Cart from "./pages/cart";
 import Adoption from "./pages/adoption";
 import ProductDetails from "./components/productDetails";
 import AdoptionForm from "./components/adoptionForm";
+import AdoptionSuccesful from "./pages/adoptionSucessful";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -66,6 +67,10 @@ const router = createBrowserRouter([
       {
         path:'/adoptForm/:petId',
         element:<AdoptionForm/>
+      },
+      {
+        path:'/adoptionSuccesful',
+        element:<AdoptionSuccesful/>
       }
     ],
   },
