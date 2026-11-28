@@ -23,7 +23,6 @@ function ProductDetails() {
                 setProduct(response.data.product);
             })
             .catch((error) => {
-                console.log(error);
             })
             .finally(() => {
                 setLoader(false);

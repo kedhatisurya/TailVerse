@@ -13,6 +13,7 @@ import aiRoutes from "./routes/aiRouter.js";
 import petRouter from "./routes/petRouter.js";
 import adoptionRouter from "./routes/adoptionRouter.js";
 import productRouter from "./routes/productRouter.js";
+import wishListRouter from "./routes/wishListRouter.js";
 dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -27,8 +28,6 @@ const corsOptions = {
   allowedHeaders: ["Content-Type", "Authorization"],
 };
 
-console.log("Gemini API key loaded:", process.env.GEMINI_API_KEY ? "YES" : "NO");
-
 app.use(cors(corsOptions));
 
 
@@ -38,8 +37,6 @@ app.use(express.urlencoded({ extended: true }));
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
-    console.log("MongoDB connected successfully");
-
     app.use(
       session({
         name: "tailverse.sid",
@@ -75,10 +72,9 @@ mongoose
     app.use("/api/pets", petRouter);
     app.use("/api/products", productRouter);
     app.use("/api/adoption",adoptionRouter);
+    app.use("/api/wishlist", wishListRouter);
 
-    app.listen(process.env.PORT || 5172, () => {
-      console.log(`Server running on port ${process.env.PORT || 5172}`);
-    });
+    app.listen(process.env.PORT || 5172);
   })
   .catch((error) => {
     console.error("MongoDB connection failed:");

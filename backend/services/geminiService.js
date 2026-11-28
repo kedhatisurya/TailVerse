@@ -5,11 +5,6 @@ dotenv.config();
 
 const apiKey = process.env.GEMINI_API_KEY;
 
-console.log(
-  "Gemini service API key:",
-  apiKey ? "LOADED" : "NOT LOADED"
-);
-
 if (!apiKey) {
   throw new Error("GEMINI_API_KEY is not loaded");
 }

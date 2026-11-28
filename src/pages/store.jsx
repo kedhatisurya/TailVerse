@@ -15,8 +15,6 @@ function Store() {
   );
 
   useEffect(() => {
-    console.log("Store page loaded");
-
     setLoader(true);
 
     axios
@@ -25,7 +23,6 @@ function Store() {
         setProducts(response.data.products);
       })
       .catch((error) => {
-        console.log("Error:", error);
       })
       .finally(() => {
         setLoader(false);

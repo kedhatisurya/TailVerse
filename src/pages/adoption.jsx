@@ -19,7 +19,6 @@ function Adoption() {
           }
         );
 
-        console.log("Adoption pets:", response.data.pets);
         setPets(response.data.pets || []);
       } catch (requestError) {
         console.error("Error fetching adoption pets:", requestError);

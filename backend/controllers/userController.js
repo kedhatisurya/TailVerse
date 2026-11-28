@@ -71,10 +71,6 @@ export const loginUser = async (req, res) => {
       email: user.email,
     };
 
-    console.log("LOGIN SESSION ID:", req.sessionID);
-    console.log("LOGIN SESSION BEFORE SAVE:", req.session);
-    console.log("LOGIN SESSION USER BEFORE SAVE:", req.session.user);
-
     req.session.save((err) => {
       if (err) {
         console.error("LOGIN SESSION SAVE ERROR:", err);
@@ -83,10 +79,6 @@ export const loginUser = async (req, res) => {
           message: "Session Error",
         });
       }
-
-      console.log("LOGIN SESSION ID AFTER SAVE:", req.sessionID);
-      console.log("LOGIN SESSION AFTER SAVE:", req.session);
-      console.log("LOGIN SESSION USER AFTER SAVE:", req.session.user);
 
       return res.status(200).json({
         success: true,
@@ -106,10 +98,6 @@ export const loginUser = async (req, res) => {
 };
 
 export const checkAuth = (req, res) => {
-  console.log("CHECK AUTH SESSION ID:", req.sessionID);
-  console.log("CHECK AUTH SESSION:", req.session);
-  console.log("CHECK AUTH SESSION USER:", req.session?.user);
-
   if (req.session && req.session.user) {
     return res.status(200).json({
       success: true,

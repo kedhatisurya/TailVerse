@@ -74,11 +74,6 @@ function AdoptionForm() {
   }
 
   try {
-    console.log("Submitting adoption application with credentials:", {
-      petId,
-      ...formData,
-    });
-
     const response = await axios.post(
       "http://localhost:5172/api/adoption/apply",
       {

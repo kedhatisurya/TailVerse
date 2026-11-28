@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { FaUserCircle, FaCog, FaSignOutAlt} from "react-icons/fa";
 import { CiShoppingCart } from "react-icons/ci";
 import "../styles/navbar.css";
@@ -7,8 +7,10 @@ import { AuthContext } from "../context/AuthContext";
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
  import 'bootstrap/dist/css/bootstrap.min.css';
  import {useSelector} from "react-redux";
-
+ import { GoHeartFill } from "react-icons/go";
+import { useState } from "react";
 function Navbar() {
+  
   const counter=useSelector(state=>state.cart.cart)
   const navigate = useNavigate();
   const { isLoggedIn, logout } = useContext(AuthContext);
@@ -18,9 +20,38 @@ function Navbar() {
       await logout();
       navigate("/");
     } catch (err) {
+    }
+  };
+  const[present,Setpresent]=useState(false);
+ useEffect(() => {
+  const changeHeart = async () => {
+    if (!isLoggedIn) {
+      Setpresent(false);
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/wishlist/getWishList", {
+        credentials: "include"
+      });
+
+      if (!response.ok) {
+        console.log("Wishlist request failed:", response.status);
+        return;
+      }
+
+      const data = await response.json();
+
+      console.log("Wishlist response:", data);
+
+      Setpresent(data.products?.length > 0);
+    } catch (err) {
       console.log(err);
     }
   };
+
+  changeHeart();
+}, [isLoggedIn]);
 
   return (
     <nav className="navbar navbar-expand-lg py-3">
@@ -76,14 +107,28 @@ function Navbar() {
              { isLoggedIn && (
               <li className="nav-item">
                 <Link className="nav-link cart-link" to="/cart">
-                <CiShoppingCart size={36} />
+                <CiShoppingCart size={26} />
                  <span className="cart-badge">
                    {cartCount}
                  </span>
                  </Link>
               </li>
             )}
-
+            {isLoggedIn && (
+                <li className="nav-item">
+                  <Link className="nav-link" to="/wishlist">
+                    <GoHeartFill size={32} 
+                      style={{
+                     color: present ? "red" : "black",
+                      cursor: "auto",
+                    
+                    }}
+                     />
+                  </Link>
+                </li>
+              )
+            }   
+            
             {!isLoggedIn ? (
               <li className="nav-auth-buttons">
   <Link className="nav-auth-btn nav-login-btn" to="/login">
@@ -95,6 +140,8 @@ function Navbar() {
   </Link>
 </li>
             ) : (
+              
+
               <li className="nav-item ms-lg-3 dropdown">
                 <button
                   className="profile-toggle"

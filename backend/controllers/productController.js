@@ -3,11 +3,7 @@ const getAllProducts = async (req, res) => {
 
     try {
 
-        console.log("getAllProducts called");
-
         const products = await Product.find();
-
-        console.log("Products:", products);
 
         res.status(200).json({
             success: true,
@@ -39,8 +35,6 @@ const getProductById=async(req,res)=>{
         });
 
     } catch (error) {
-        console.log(error);
-
         res.status(500).json({
             message: "Server error"
         });

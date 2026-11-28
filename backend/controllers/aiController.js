@@ -11,7 +11,6 @@ export const chatWithAI = async (req, res) => {
       });
     }
 
-    console.log("User question:", message);
 
     const answer = await generateAIResponse(message);
 
