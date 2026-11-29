@@ -1,9 +1,9 @@
 import {useDispatch} from "react-redux";
-import {cartActions} from "../store/reduxStore";
+import {removeFromCart} from "../store/reduxStore";
 function CartList({product}) {
     const dispatch=useDispatch();
     const handleCart=()=>{
-        dispatch(cartActions.remove(product._id));
+        dispatch(removeFromCart(product._id));
     }
     return (
         <div className="card h-100 shadow-sm border-0" style={{ display: 'flex', flexDirection: 'column' }}>
@@ -30,7 +30,7 @@ function CartList({product}) {
                 </p>
 
                 <h5 className="mt-auto mb-3">
-                    ₹{product.price}
+                    ₹{product.price} × {product.cartQuantity} = ₹{product.price * product.cartQuantity}
                 </h5>
 
                 <button className="btn btn-primary mt-auto" onClick={handleCart}>

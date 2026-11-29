@@ -1,10 +1,10 @@
 
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-
+import { useNavigate } from 'react-router-dom';
 function WishList() {
     const [wishList, setWishList] = useState([]);
-
+    const navigate=useNavigate()
     useEffect(() => {
         const fetchWishList = async () => {
             try {
@@ -37,7 +37,9 @@ function WishList() {
             console.error("Error removing product:", error);
         }
     };
-
+    const handleClick= (prodId)=>{
+         navigate(`/product/${prodId}`);
+    }
     return (
         <div className="container mt-5">
             <h1 className="text-center fw-bold mb-4">
@@ -49,12 +51,14 @@ function WishList() {
                     Your wishlist is empty.
                 </p>
             ) : (
-                <div className="row g-4">
-                    {wishList.map((item) => (
+                <div className="row g-4" >
+                    {wishList.map((item) => 
+                    (  
                         <div className="col-12 col-sm-6 col-md-4 col-lg-3" key={item._id}>
                             <div className="card h-100 shadow-sm border-0">
 
                                 <img
+                                   onClick={()=>{handleClick(item._id)}}
                                     src={`http://localhost:5172/uploads/products/${item.productPhoto}`}
                                     className="card-img-top"
                                     alt={item.productName}

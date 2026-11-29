@@ -1,44 +1,23 @@
 import {useDispatch} from "react-redux";
-import {cartActions} from "../store/reduxStore";
+import {addToCart} from "../store/reduxStore";
 import { useNavigate } from "react-router-dom";
 import { GoHeartFill } from "react-icons/go";
-import {useState,useEffect} from "react";
+import { useSelector } from "react-redux";
+import { wishlistActions } from "../store/reduxStore";
 function CardList({product}) {
     const dispatch=useDispatch();
     const navigate=useNavigate();
-    const handleCart=()=>{
-        dispatch(cartActions.add(product));
+    const wishlist=useSelector((state)=>state.wishlist.wishlist);
+    const isWishlisted=wishlist.some(
+        (productId)=>String(productId)===String(product._id)
+    );
+    const handleCart=(e)=>{
+        e.stopPropagation();
+        dispatch(addToCart({ product }));
     }
     const handleClick=()=>{
        navigate(`/product/${product._id}`);
     }
-    const [isWishlisted, setIsWishlisted] = useState(false);
-    useEffect(() => {
-    const checkWishlist = async () => {
-        try {
-            const response = await fetch('/api/wishlist/getWishList', {
-                credentials: 'include'
-            });
-
-            if (!response.ok) {
-                return;
-            }
-            const data = await response.json();
-
-            const exists = data.products?.some(
-                (item) => item._id === product._id
-            );
-
-            setIsWishlisted(exists);
-        }
-        catch (err) {
-            console.error("Error checking wishlist:", err);
-        }
-    };
-    checkWishlist();
-}, [product._id]);
-    // Function to handle wishlist toggle
-
 const handleWishlist = async (productId) => {
     try {
         const isRemoving = isWishlisted;
@@ -59,8 +38,11 @@ const handleWishlist = async (productId) => {
         if (!response.ok) {
             throw new Error('Failed to update wishlist');
         }
-
-        setIsWishlisted(!isRemoving);
+        dispatch(
+            isRemoving
+                ? wishlistActions.removeFromWishListRedux(productId)
+                : wishlistActions.addToWishListRedux(productId)
+        );
     }
     catch (err) {
         console.error("Wishlist error:", err);

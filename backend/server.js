@@ -14,6 +14,7 @@ import petRouter from "./routes/petRouter.js";
 import adoptionRouter from "./routes/adoptionRouter.js";
 import productRouter from "./routes/productRouter.js";
 import wishListRouter from "./routes/wishListRouter.js";
+import cartRouter from "./routes/cartRouter.js";
 dotenv.config();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -73,6 +74,7 @@ mongoose
     app.use("/api/products", productRouter);
     app.use("/api/adoption",adoptionRouter);
     app.use("/api/wishlist", wishListRouter);
+    app.use("/api/cart", cartRouter);
 
     app.listen(process.env.PORT || 5172);
   })

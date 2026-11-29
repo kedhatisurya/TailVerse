@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { cartActions } from "../store/reduxStore";
+import { addToCart } from "../store/reduxStore";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/ProductDetails.css";
@@ -46,14 +46,7 @@ function ProductDetails() {
 
 
     const handleCart = () => {
-
-        dispatch(
-            cartActions.add({
-                ...product,
-                cartQuantity: quantity
-            })
-        );
-
+        dispatch(addToCart({ product, quantity }));
     };
 
 

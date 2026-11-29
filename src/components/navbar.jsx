@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { FaUserCircle, FaCog, FaSignOutAlt} from "react-icons/fa";
 import { CiShoppingCart } from "react-icons/ci";
 import "../styles/navbar.css";
@@ -8,13 +8,11 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js';
  import 'bootstrap/dist/css/bootstrap.min.css';
  import {useSelector} from "react-redux";
  import { GoHeartFill } from "react-icons/go";
-import { useState } from "react";
 function Navbar() {
-  
-  const counter=useSelector(state=>state.cart.cart)
+  const cartCount=useSelector(state=>state.cart.totalQuantity)
+  const wishListCount=useSelector(state=>state.wishlist.wishlist);
   const navigate = useNavigate();
   const { isLoggedIn, logout } = useContext(AuthContext);
-  const cartCount=counter.length;
   const handleLogout = async () => {
     try {
       await logout();
@@ -22,37 +20,6 @@ function Navbar() {
     } catch (err) {
     }
   };
-  const[present,Setpresent]=useState(false);
- useEffect(() => {
-  const changeHeart = async () => {
-    if (!isLoggedIn) {
-      Setpresent(false);
-      return;
-    }
-
-    try {
-      const response = await fetch("/api/wishlist/getWishList", {
-        credentials: "include"
-      });
-
-      if (!response.ok) {
-        console.log("Wishlist request failed:", response.status);
-        return;
-      }
-
-      const data = await response.json();
-
-      console.log("Wishlist response:", data);
-
-      Setpresent(data.products?.length > 0);
-    } catch (err) {
-      console.log(err);
-    }
-  };
-
-  changeHeart();
-}, [isLoggedIn]);
-
   return (
     <nav className="navbar navbar-expand-lg py-3">
       <div className="container">
@@ -119,7 +86,7 @@ function Navbar() {
                   <Link className="nav-link" to="/wishlist">
                     <GoHeartFill size={32} 
                       style={{
-                     color: present ? "red" : "black",
+                     color:  wishListCount.length>0 ? "red" : "black",
                       cursor: "auto",
                     
                     }}
