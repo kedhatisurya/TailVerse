@@ -20,6 +20,7 @@ import ProductDetails from "./components/productDetails";
 import AdoptionForm from "./components/adoptionForm";
 import AdoptionSuccesful from "./pages/adoptionSucessful";
 import WishList from "./pages/wishList";
+import CheckOut from "./pages/checkout";
 const router = createBrowserRouter([
   {
     path: "/",
@@ -76,6 +77,10 @@ const router = createBrowserRouter([
       {
         path:'/wishlist',
         element:<WishList/>
+      },
+      {
+        path:'/buy',
+        element:<CheckOut/>
       }
     ],
   },

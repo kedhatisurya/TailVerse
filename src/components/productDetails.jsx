@@ -5,18 +5,16 @@ import { addToCart } from "../store/reduxStore";
 import axios from "axios";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/ProductDetails.css";
-
+import { useNavigate } from "react-router-dom";
 function ProductDetails() {
-
+    const navigate=useNavigate();
     const { id } = useParams();
     const dispatch = useDispatch();
-
     const [product, setProduct] = useState(null);
     const [loader, setLoader] = useState(true);
     const [quantity, setQuantity] = useState(1);
 
     useEffect(() => {
-
         axios
             .get(`http://localhost:5172/api/products/${id}`)
             .then((response) => {
@@ -29,25 +27,22 @@ function ProductDetails() {
             });
 
     }, [id]);
-
-
     const increaseQuantity = () => {
         if (quantity < product.quantity) {
             setQuantity(prev => prev + 1);
         }
     };
-
-
     const decreaseQuantity = () => {
         if (quantity > 1) {
             setQuantity(prev => prev - 1);
         }
     };
-
-
     const handleCart = () => {
         dispatch(addToCart({ product, quantity }));
     };
+    const handleBuy=(productId)=>{
+        navigate(`/buy/${productId}`)
+    }
 
 
     if (loader) {
@@ -235,6 +230,7 @@ function ProductDetails() {
                             </button>
 
                             <button
+                               onClick={()=>handleBuy(product._id)}
                                 className="buy-now-btn"
                                 disabled={outOfStock}
                             >
